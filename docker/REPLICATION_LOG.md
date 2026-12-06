@@ -92,6 +92,7 @@ The average VIO update time was about 3 ms per frame on this host. The only warn
 ## How to reproduce
 
 ```bash
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/hku-mars__FAST-LIVO.git
 cd hku-mars__FAST-LIVO
 docker build --progress=plain -t osrr/hku-mars__fast-livo:demo .
 mkdir -p ntu
