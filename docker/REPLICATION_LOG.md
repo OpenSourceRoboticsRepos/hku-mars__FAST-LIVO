@@ -4,23 +4,23 @@ year: 2022
 repo: hku-mars__FAST-LIVO
 url: https://github.com/hku-mars/FAST-LIVO
 commit: f7e1af5
-paper: FAST-LIVO: Fast and Tightly-coupled Sparse-Direct LiDAR-Inertial-Visual Odometry
+paper: "FAST-LIVO: Fast and Tightly-coupled Sparse-Direct LiDAR-Inertial-Visual Odometry"
 languages: C++
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/fetch_ntu_viral.sh, docker/mapping_ntu_headless.launch, docker/traj_recorder.py, docker/eval_ate.py, docker/livox_ros_driver/
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: downloaded NTU-VIRAL eee_03 (2.0 GB zip from the Hugging Face mirror, 4.0 GB bag, 181 s, includes Leica ground truth)
 demo: fastlivo_mapping (LIO+VIO, config/NTU_VIRAL.yaml) on the whole NTU-VIRAL eee_03 bag played at 0.5x, trajectory recorded and compared with Leica GT (ATE after SE(3) alignment)
 run_command: docker build --progress=plain -t osrr/hku-mars__fast-livo:demo . && docker run --rm --name osrr_fastlivo -v $PWD/ntu:/data osrr/hku-mars__fast-livo:demo
 result: success
-result_detail: NTU-VIRAL eee_03 full sequence: 1792 LIO + 1792 VIO updates, 3584 poses, 128 m trajectory; ATE RMSE 0.185 m (lever-arm corrected), 0.267 m (plain SE3); RESULT: PASS
+result_detail: "NTU-VIRAL eee_03 full sequence: 1792 LIO + 1792 VIO updates, 3584 poses, 128 m trajectory; ATE RMSE 0.185 m (lever-arm corrected), 0.267 m (plain SE3); RESULT: PASS"
 fixes: Sophus a621ff so2.cpp std::complex real()/imag() assignment patched; Sophus build tree kept in /opt/Sophus with Sophus_DIR (no installed SophusConfig.cmake); rpg_vikit OpenCV 4 constants (CV_RANSAC, CV_INTER_LINEAR, CV_WINDOW_AUTOSIZE) and -march=native removed; message-only livox_ros_driver stand-in; headless launch without rviz/image republish; (2026-12-05, for CI) generate fast_livo messages before the parallel catkin_make (upstream header-dependency race seen with -j4 on GitHub runners); (CI) unquote MP_PROC_NUM in the image copy of CMakeLists.txt (upstream bug on 4-5 core hosts)
 image_size: 4.64 GB
 build_minutes: 7
 work_minutes: 45
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
