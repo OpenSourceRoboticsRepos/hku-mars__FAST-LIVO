@@ -57,3 +57,10 @@ Requires hardware-synchronized LiDAR/camera/IMU data (camera-IMU time offset is 
 docker build --progress=plain -t osrr/hku-mars__fast-livo:demo .
 mkdir -p ntu && docker run --rm --name osrr_fastlivo -v $PWD/ntu:/data osrr/hku-mars__fast-livo:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/hku-mars__fast-livo:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/hku-mars__fast-livo:demo osrr/hku-mars__fast-livo:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
